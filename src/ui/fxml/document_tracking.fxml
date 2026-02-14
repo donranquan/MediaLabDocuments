@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.controllers.DocumentTrackingController"
+      spacing="15" style="-fx-padding: 20;">
+
+    <Label text="Document Tracking (Follows)" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <Label text="Documents I'm Following:" style="-fx-font-weight: bold;"/>
+
+    <!-- Followed Documents Table -->
+    <TableView fx:id="followedTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="titleColumn" text="Title" prefWidth="250"/>
+            <TableColumn fx:id="authorColumn" text="Author" prefWidth="150"/>
+            <TableColumn fx:id="categoryColumn" text="Category" prefWidth="150"/>
+            <TableColumn fx:id="currentVersionColumn" text="Current Ver." prefWidth="100"/>
+            <TableColumn fx:id="lastSeenVersionColumn" text="Last Seen Ver." prefWidth="120"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10">
+        <Button fx:id="viewButton" text="View Document" onAction="#handleView"
+                style="-fx-background-color: #2196f3; -fx-text-fill: white;"/>
+        <Button fx:id="unfollowButton" text="Unfollow" onAction="#handleUnfollow"
+                style="-fx-background-color: #f44336; -fx-text-fill: white;"/>
+        <Button text="Refresh" onAction="#handleRefresh"
+                style="-fx-background-color: #4caf50; -fx-text-fill: white;"/>
+    </HBox>
+
+    <Separator/>
+
+    <Label text="Follow a New Document:" style="-fx-font-weight: bold;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Select Document:"/>
+        <ComboBox fx:id="availableDocsComboBox" prefWidth="300"/>
+        <Button fx:id="followButton" text="Follow" onAction="#handleFollow"
+                style="-fx-background-color: #4caf50; -fx-text-fill: white;"/>
+    </HBox>
+
+    <Label fx:id="statusLabel" style="-fx-text-fill: #666;"/>
+
+</VBox>

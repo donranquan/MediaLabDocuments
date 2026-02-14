@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.controllers.CategoryManagementController"
+      spacing="15" style="-fx-padding: 20;">
+
+    <Label text="Category Management (Admin Only)" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <!-- Categories Table -->
+    <TableView fx:id="categoryTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="nameColumn" text="Category Name" prefWidth="400"/>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="300"/>
+        </columns>
+    </TableView>
+
+    <!-- Category Form -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Category Name:"/>
+        <TextField fx:id="categoryNameField" promptText="Enter category name" prefWidth="250"/>
+    </HBox>
+
+    <!-- Action Buttons -->
+    <HBox spacing="10">
+        <Button fx:id="addButton" text="Add Category" onAction="#handleAdd"
+                style="-fx-background-color: #4caf50; -fx-text-fill: white;"/>
+        <Button fx:id="renameButton" text="Rename Selected" onAction="#handleRename"
+                style="-fx-background-color: #ff9800; -fx-text-fill: white;"/>
+        <Button fx:id="deleteButton" text="Delete Selected" onAction="#handleDelete"
+                style="-fx-background-color: #f44336; -fx-text-fill: white;"/>
+        <Button text="Refresh" onAction="#handleRefresh"
+                style="-fx-background-color: #2196f3; -fx-text-fill: white;"/>
+    </HBox>
+
+    <Label fx:id="statusLabel" style="-fx-text-fill: #666;"/>
+
+</VBox>

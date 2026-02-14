@@ -1,0 +1,20 @@
+{
+  "users": [
+    {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "username": "medialab",
+      "password": "medialab_2025",
+      "fullName": "Administrator",
+      "role": "ADMIN",
+      "assignedCategories": []
+    },
+    {
+      "id": "6f360c35-560a-496d-820d-6dd5ee85f24e",
+      "username": "blake",
+      "password": "12345",
+      "fullName": "blake nigg",
+      "role": "SIMPLE_USER",
+      "assignedCategories": []
+    }
+  ]
+}

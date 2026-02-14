@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.controllers.LoginController"
+      alignment="CENTER" spacing="20"
+      style="-fx-background-color: #f4f4f4;">
+
+    <padding>
+        <Insets top="50" right="50" bottom="50" left="50"/>
+    </padding>
+
+    <!-- Title -->
+    <Label text="MediaLab Documents" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #333;">
+        <font>
+            <Font name="System Bold" size="28.0"/>
+        </font>
+    </Label>
+
+    <Label text="Document Management System" style="-fx-font-size: 14px; -fx-text-fill: #666;">
+        <VBox.margin>
+            <Insets top="-15"/>
+        </VBox.margin>
+    </Label>
+
+    <!-- Login Form -->
+    <VBox spacing="15" alignment="CENTER" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5; -fx-background-radius: 5;" maxWidth="400">
+        <padding>
+            <Insets top="30" right="40" bottom="30" left="40"/>
+        </padding>
+
+        <Label text="Login" style="-fx-font-size: 20px; -fx-font-weight: bold;">
+            <font>
+                <Font name="System Bold" size="20.0"/>
+            </font>
+        </Label>
+
+        <VBox spacing="8">
+            <Label text="Username:" style="-fx-font-size: 12px;"/>
+            <TextField fx:id="usernameField" promptText="Enter username" prefWidth="320"/>
+        </VBox>
+
+        <VBox spacing="8">
+            <Label text="Password:" style="-fx-font-size: 12px;"/>
+            <PasswordField fx:id="passwordField" promptText="Enter password" prefWidth="320"/>
+        </VBox>
+
+        <Label fx:id="errorLabel" text="" style="-fx-text-fill: #d32f2f; -fx-font-size: 12px;" wrapText="true" maxWidth="320"/>
+
+        <Button fx:id="loginButton" text="Login" onAction="#handleLogin" prefWidth="320"
+                style="-fx-background-color: #1976d2; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10;">
+            <font>
+                <Font name="System Bold" size="14.0"/>
+            </font>
+        </Button>
+
+        <VBox.margin>
+            <Insets top="10"/>
+        </VBox.margin>
+    </VBox>
+
+    <!-- Footer -->
+    <Label text="Default admin: username='medialab', password='medialab_2025'"
+           style="-fx-font-size: 11px; -fx-text-fill: #999;">
+        <VBox.margin>
+            <Insets top="20"/>
+        </VBox.margin>
+    </Label>
+</VBox>
