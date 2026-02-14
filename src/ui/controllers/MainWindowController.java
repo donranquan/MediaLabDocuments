@@ -1,8 +1,10 @@
 package ui.controllers;
 
-import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
@@ -94,17 +96,44 @@ public class MainWindowController {
     @FXML
     private void handleLogout(ActionEvent event) {
         try {
+            // Save all data before logging out
             UserRepository.getInstance().saveToFile();
             CategoryRepository.getInstance().saveToFile();
             DocumentRepository.getInstance().saveToFile();
             FollowRepository.getInstance().saveToFile();
 
+            // Logout the current user
             authService.logout();
 
-            Platform.exit();
-            System.exit(0);
+            // Close the main window
+            Stage currentStage = (Stage) userLabel.getScene().getWindow();
+            currentStage.close();
+
+            // Reopen the login window
+            openLoginWindow();
+
         } catch (Exception e) {
             System.err.println("Error during logout: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    private void openLoginWindow() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/ui/fxml/login.fxml"));
+            Parent root = loader.load();
+
+            Stage loginStage = new Stage();
+            loginStage.setTitle("MediaLab Documents - Login");
+            loginStage.setScene(new Scene(root));
+            loginStage.setResizable(false);
+            loginStage.setOnCloseRequest(event -> {
+                System.exit(0);
+            });
+            loginStage.show();
+
+        } catch (Exception e) {
+            System.err.println("Error opening login window: " + e.getMessage());
             e.printStackTrace();
         }
     }
