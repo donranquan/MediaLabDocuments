@@ -1,0 +1,16 @@
+{
+  "categories": [
+    {
+      "id": "cat-001",
+      "name": "General"
+    },
+    {
+      "id": "cat-002",
+      "name": "Technical"
+    },
+    {
+      "id": "080561d8-06d2-494f-818c-283c46d18e75",
+      "name": "what is up"
+    }
+  ]
+}

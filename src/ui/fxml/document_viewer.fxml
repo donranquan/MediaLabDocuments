@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.controllers.DocumentViewerController"
+      spacing="15" style="-fx-padding: 20;" prefWidth="600" prefHeight="500">
+
+    <Label text="Document Viewer" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <!-- Document Info -->
+    <GridPane hgap="10" vgap="10">
+        <Label text="Title:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label fx:id="titleLabel" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Author:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <Label fx:id="authorLabel" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Category:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <Label fx:id="categoryLabel" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Created:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <Label fx:id="createdAtLabel" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Current Version:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <Label fx:id="currentVersionLabel" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    </GridPane>
+
+    <Separator/>
+
+    <!-- Version Selector -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="View Version:" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="versionSelector" onAction="#handleVersionChange" prefWidth="200"/>
+    </HBox>
+
+    <!-- Content Area -->
+    <Label text="Content:" style="-fx-font-weight: bold;"/>
+    <TextArea fx:id="contentArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS"/>
+
+    <!-- Close Button -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Close" onAction="#handleClose"
+                style="-fx-background-color: #9e9e9e; -fx-text-fill: white;"/>
+    </HBox>
+
+</VBox>

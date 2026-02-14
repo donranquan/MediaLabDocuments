@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.controllers.DocumentManagementController"
+      spacing="15" style="-fx-padding: 20;">
+
+    <Label text="Document Management" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <!-- Category Selection -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Select Category:"/>
+        <ComboBox fx:id="categoryComboBox" onAction="#handleCategorySelection" prefWidth="200"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="refreshButton" text="Refresh" onAction="#handleRefresh"
+                style="-fx-background-color: #4caf50; -fx-text-fill: white;"/>
+    </HBox>
+
+    <!-- Documents Table -->
+    <TableView fx:id="documentsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="titleColumn" text="Title" prefWidth="250"/>
+            <TableColumn fx:id="authorColumn" text="Author" prefWidth="150"/>
+            <TableColumn fx:id="createdAtColumn" text="Created" prefWidth="150"/>
+            <TableColumn fx:id="versionColumn" text="Version" prefWidth="80"/>
+        </columns>
+    </TableView>
+
+    <!-- Action Buttons -->
+    <HBox spacing="10">
+        <Button fx:id="viewButton" text="View Document" onAction="#handleView"
+                style="-fx-background-color: #2196f3; -fx-text-fill: white;"/>
+        <Button fx:id="createButton" text="Create Document" onAction="#handleCreate"
+                style="-fx-background-color: #4caf50; -fx-text-fill: white;"/>
+        <Button fx:id="editButton" text="Edit Document" onAction="#handleEdit"
+                style="-fx-background-color: #ff9800; -fx-text-fill: white;"/>
+        <Button fx:id="deleteButton" text="Delete Document" onAction="#handleDelete"
+                style="-fx-background-color: #f44336; -fx-text-fill: white;"/>
+    </HBox>
+
+    <Label fx:id="statusLabel" style="-fx-text-fill: #666;"/>
+
+</VBox>
